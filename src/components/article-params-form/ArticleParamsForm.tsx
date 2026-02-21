@@ -7,13 +7,14 @@ import {
 	contentWidthArr,
 	fontColors,
 	fontFamilyOptions,
-	fontSizeOptions,
 } from 'src/constants/articleProps';
 
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { Select } from 'src/ui/select';
 import { RadioGroup } from 'src/ui/radio-group';
+import { Separator } from 'src/ui/separator';
+import { Text } from 'src/ui/text';
 
 import styles from './ArticleParamsForm.module.scss';
 
@@ -29,13 +30,13 @@ export const ArticleParamsForm = ({
 	onReset,
 }: Props) => {
 	const [isOpen, setIsOpen] = useState(false);
-
 	const [draftState, setDraftState] = useState<ArticleStateType>(initialState);
 
 	const rootRef = useRef<HTMLDivElement | null>(null);
 
 	const toggle = () => setIsOpen((v) => !v);
 	const close = () => setIsOpen(false);
+
 	useEffect(() => {
 		if (!isOpen) return;
 
@@ -53,14 +54,11 @@ export const ArticleParamsForm = ({
 	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		onApply(draftState);
-		close();
 	};
 
 	const handleReset = () => {
 		setDraftState(initialState);
-
 		onReset();
-		close();
 	};
 
 	return (
@@ -70,53 +68,55 @@ export const ArticleParamsForm = ({
 			<aside
 				className={clsx(styles.container, isOpen && styles.container_open)}>
 				<form className={styles.form} onSubmit={handleSubmit}>
-					<Select
-						title='Шрифт'
-						placeholder='Выберите шрифт'
-						options={fontFamilyOptions}
-						selected={draftState.fontFamilyOption}
-						onChange={(opt) =>
-							setDraftState((s) => ({ ...s, fontFamilyOption: opt }))
-						}
-					/>
+					<div className={styles.content}>
+						<Text size={12} weight={800} uppercase>
+							ЗАДАЙТЕ ПАРАМЕТРЫ
+						</Text>
 
-					<Select
-						title='Размер шрифта'
-						placeholder='Выберите размер'
-						options={fontSizeOptions}
-						selected={draftState.fontSizeOption}
-						onChange={(opt) =>
-							setDraftState((s) => ({ ...s, fontSizeOption: opt }))
-						}
-					/>
+						<Select
+							title='Шрифт'
+							placeholder='Выберите шрифт'
+							options={fontFamilyOptions}
+							selected={draftState.fontFamilyOption}
+							onChange={(opt) =>
+								setDraftState((s) => ({ ...s, fontFamilyOption: opt }))
+							}
+						/>
 
-					<Select
-						title='Цвет текста'
-						placeholder='Выберите цвет'
-						options={fontColors}
-						selected={draftState.fontColor}
-						onChange={(opt) => setDraftState((s) => ({ ...s, fontColor: opt }))}
-					/>
+						<Select
+							title='Цвет шрифта'
+							placeholder='Выберите цвет'
+							options={fontColors}
+							selected={draftState.fontColor}
+							onChange={(opt) =>
+								setDraftState((s) => ({ ...s, fontColor: opt }))
+							}
+						/>
 
-					<Select
-						title='Цвет фона'
-						placeholder='Выберите фон'
-						options={backgroundColors}
-						selected={draftState.backgroundColor}
-						onChange={(opt) =>
-							setDraftState((s) => ({ ...s, backgroundColor: opt }))
-						}
-					/>
+						<Separator />
 
-					<RadioGroup
-						title='Ширина контента'
-						name='contentWidth'
-						options={contentWidthArr}
-						selected={draftState.contentWidth}
-						onChange={(opt) =>
-							setDraftState((s) => ({ ...s, contentWidth: opt }))
-						}
-					/>
+						<Select
+							title='Цвет фона'
+							placeholder='Выберите фон'
+							options={backgroundColors}
+							selected={draftState.backgroundColor}
+							onChange={(opt) =>
+								setDraftState((s) => ({ ...s, backgroundColor: opt }))
+							}
+						/>
+
+						<RadioGroup
+							title='Ширина контента'
+							name='contentWidth'
+							options={contentWidthArr}
+							selected={draftState.contentWidth}
+							onChange={(opt) =>
+								setDraftState((s) => ({ ...s, contentWidth: opt }))
+							}
+						/>
+
+						<div className={styles.spacer} />
+					</div>
 
 					<div className={styles.bottomContainer}>
 						<Button
