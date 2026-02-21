@@ -30,3 +30,13 @@
 	justify-content: space-between;
 	margin-top: auto;
 }
+
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.spacer {
+	height: 207px;
+}
